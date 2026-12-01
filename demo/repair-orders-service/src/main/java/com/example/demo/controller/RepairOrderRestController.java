@@ -3,6 +3,8 @@ package com.example.demo.controller;
 import com.example.demo.annotation.CurrentUsername;
 import com.example.demo.dto.RepairOrderDto;
 import com.example.demo.service.RepairOrderService;
+import com.example.demo.service.IdempotentOrderService;
+import org.springframework.security.core.Authentication;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +21,7 @@ import com.example.demo.annotation.CreatedPost;
 @RequiredArgsConstructor
 public class RepairOrderRestController {
     private final RepairOrderService service;
+    private final IdempotentOrderService idempotentOrderService;
 
     @GetMapping
     public List<RepairOrderDto> findAll() {
@@ -32,8 +35,10 @@ public class RepairOrderRestController {
 
     @CreatedPost
     public RepairOrderDto create(
-            @Valid @RequestBody RepairOrderDto dto) {
-        return service.create(dto);
+            @Valid @RequestBody RepairOrderDto dto,
+            @RequestHeader(value = "Idempotency-Key", required = false) String key,
+            Authentication authentication) {
+        return idempotentOrderService.create(authentication.getName(), key, dto);
     }
 
     @PutMapping("/{id}")

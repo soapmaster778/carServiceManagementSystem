@@ -36,7 +36,7 @@ class RepairInfoAdapterTest {
         server.start();
         ManagedChannel channel = ManagedChannelBuilder.forAddress("localhost", 9090).usePlaintext().build();
         try {
-            RepairInfoLookup adapter = new RepairInfoConfiguration().repairInfoAdapter("http",
+            RepairInfoLookup adapter = new RepairInfoConfiguration().rawRepairInfoAdapter("http",
                     "http://localhost:" + server.getAddress().getPort(), Duration.ofSeconds(1),
                     Duration.ofSeconds(2), Duration.ofSeconds(1), channel);
             assertThat(adapter.getPartsPrice("brakes")).isEqualByComparingTo("1500");
@@ -103,7 +103,7 @@ class RepairInfoAdapterTest {
     void unknownTransportFailsAtStartup() {
         ManagedChannel channel = ManagedChannelBuilder.forAddress("localhost", 9090).usePlaintext().build();
         try {
-            assertThatThrownBy(() -> new RepairInfoConfiguration().repairInfoAdapter("invalid", "http://localhost:8083",
+            assertThatThrownBy(() -> new RepairInfoConfiguration().rawRepairInfoAdapter("invalid", "http://localhost:8083",
                     Duration.ofSeconds(1), Duration.ofSeconds(1), Duration.ofSeconds(1), channel))
                     .isInstanceOf(IllegalArgumentException.class).hasMessageContaining("invalid");
         } finally { channel.shutdownNow(); }

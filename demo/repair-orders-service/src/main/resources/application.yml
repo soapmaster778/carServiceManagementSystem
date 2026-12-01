@@ -2,10 +2,10 @@ spring:
   application:
     name: repair-orders-service
   datasource:
-    url: jdbc:h2:file:./data/carservice
-    driver-class-name: org.h2.Driver
-    username: sa
-    password: ''
+    url: ${DB_URL:jdbc:h2:file:./data/carservice}
+    driver-class-name: ${DB_DRIVER:org.h2.Driver}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
   jpa:
     hibernate:
       ddl-auto: validate
@@ -74,3 +74,33 @@ repair:
     connect-timeout: ${REPAIR_CATALOG_CONNECT_TIMEOUT:2s}
     read-timeout: ${REPAIR_CATALOG_READ_TIMEOUT:3s}
     grpc-deadline: ${REPAIR_CATALOG_GRPC_DEADLINE:3s}
+
+resilience4j:
+  retry:
+    instances:
+      repairCatalog:
+        max-attempts: 3
+        wait-duration: 200ms
+        retry-exceptions:
+          - com.example.demo.repairinfo.RepairInfoUnavailableException
+  circuitbreaker:
+    instances:
+      repairCatalog:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 4
+        minimum-number-of-calls: 4
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 2
+        automatic-transition-from-open-to-half-open-enabled: true
+        record-exceptions:
+          - com.example.demo.repairinfo.RepairInfoUnavailableException
+        ignore-exceptions:
+          - com.example.demo.repairinfo.RepairInfoNotFoundException
+
+scheduling:
+  order-monitor:
+    enabled: ${ORDER_MONITOR_ENABLED:true}
+    fixed-delay: ${ORDER_MONITOR_INTERVAL:PT1M}
+    lock-at-most-for: ${ORDER_MONITOR_LOCK_AT_MOST:PT5M}
+    lock-at-least-for: ${ORDER_MONITOR_LOCK_AT_LEAST:PT5S}

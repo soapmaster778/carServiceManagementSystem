@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.time.LocalDateTime;
 import java.util.List;
 public interface RepairOrderRepository extends JpaRepository<RepairOrder, Long> {
+    long countByStatus(RepairStatus status);
     boolean existsByLicensePlateIgnoreCase(String licensePlate);
     boolean existsByLicensePlateIgnoreCaseAndIdNot(String licensePlate, Long id);
 

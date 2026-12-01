@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-create-resilience-tables
+      author: student
+      changes:
+        - createTable:
+            tableName: idempotent_requests
+            columns:
+              - column: { name: user_id, type: 'VARCHAR(200)', constraints: { nullable: false } }
+              - column: { name: request_key, type: 'VARCHAR(200)', constraints: { nullable: false } }
+              - column: { name: request_hash, type: 'VARCHAR(64)', constraints: { nullable: false } }
+              - column: { name: response_body, type: CLOB }
+        - addPrimaryKey:
+            tableName: idempotent_requests
+            columnNames: user_id, request_key
+            constraintName: pk_idempotent_requests
+        - createTable:
+            tableName: shedlock
+            columns:
+              - column: { name: name, type: 'VARCHAR(64)', constraints: { primaryKey: true, nullable: false } }
+              - column: { name: lock_until, type: 'TIMESTAMP(3)', constraints: { nullable: false } }
+              - column: { name: locked_at, type: 'TIMESTAMP(3)', constraints: { nullable: false } }
+              - column: { name: locked_by, type: 'VARCHAR(255)', constraints: { nullable: false } }

@@ -22,7 +22,7 @@ public class RepairInfoConfiguration {
     }
 
     @Bean
-    RepairInfoLookup repairInfoAdapter(@Value("${repair.catalog.transport:http}") String transport,
+    RepairInfoLookup rawRepairInfoAdapter(@Value("${repair.catalog.transport:http}") String transport,
                              @Value("${repair.catalog.http-url:http://localhost:8083}") String url,
                              @Value("${repair.catalog.connect-timeout:2s}") Duration connectTimeout,
                              @Value("${repair.catalog.read-timeout:3s}") Duration readTimeout,

@@ -1,6 +1,7 @@
 package com.example.demo.exception;
 import com.example.demo.repairinfo.RepairInfoNotFoundException;
 import com.example.demo.repairinfo.RepairInfoUnavailableException;
+import com.example.demo.repairinfo.RepairCatalogCircuitOpenException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -12,6 +13,14 @@ import java.util.stream.Collectors;
 
 @RestControllerAdvice(basePackages = "com.example.demo.controller")
 public class ApiExceptionHandler {
+    @ExceptionHandler(IdempotencyConflictException.class)
+    ProblemDetail idempotencyConflict(IdempotencyConflictException exception) {
+        return problem(HttpStatus.CONFLICT, exception.getMessage());
+    }
+    @ExceptionHandler(RepairCatalogCircuitOpenException.class)
+    ProblemDetail circuitOpen(RepairCatalogCircuitOpenException exception) {
+        return problem(HttpStatus.SERVICE_UNAVAILABLE, exception.getMessage());
+    }
     @ExceptionHandler(RepairInfoNotFoundException.class)
     ProblemDetail repairInfoNotFound(RepairInfoNotFoundException exception) {
         return problem(HttpStatus.NOT_FOUND, exception.getMessage());

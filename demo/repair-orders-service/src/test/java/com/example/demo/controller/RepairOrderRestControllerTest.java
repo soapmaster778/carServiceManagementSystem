@@ -3,6 +3,8 @@ package com.example.demo.controller;
 import com.example.demo.dto.RepairOrderDto;
 import com.example.demo.entity.RepairStatus;
 import com.example.demo.service.RepairOrderService;
+import com.example.demo.service.IdempotentOrderService;
+import org.springframework.security.authentication.TestingAuthenticationToken;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -21,6 +23,9 @@ class RepairOrderRestControllerTest {
 
     @Mock
     private RepairOrderService service;
+
+    @Mock
+    private IdempotentOrderService idempotentOrderService;
 
     @InjectMocks
     private RepairOrderRestController controller;
@@ -51,12 +56,12 @@ class RepairOrderRestControllerTest {
     void create_validDto_delegatesToService() {
         RepairOrderDto input = dto(null);
         RepairOrderDto saved = dto(1L);
-        when(service.create(input)).thenReturn(saved);
+        when(idempotentOrderService.create("manager", null, input)).thenReturn(saved);
 
-        RepairOrderDto result = controller.create(input);
+        RepairOrderDto result = controller.create(input, null, new TestingAuthenticationToken("manager", ""));
 
         assertThat(result).isEqualTo(saved);
-        verify(service).create(input);
+        verify(idempotentOrderService).create("manager", null, input);
     }
 
     @Test
