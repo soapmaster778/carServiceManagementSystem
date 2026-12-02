@@ -12,8 +12,14 @@ public interface RepairOrderMapper {
     RepairOrderDto toDto(RepairOrder entity);
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "createdBy", ignore = true)
+    @Mapping(target = "updatedAt", ignore = true)
+    @Mapping(target = "updatedBy", ignore = true)
     RepairOrder toEntity(RepairOrderDto dto);
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "createdBy", ignore = true)
+    @Mapping(target = "updatedAt", ignore = true)
+    @Mapping(target = "updatedBy", ignore = true)
     void update(RepairOrderDto dto, @MappingTarget RepairOrder entity);
 }

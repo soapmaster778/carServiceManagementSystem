@@ -1,6 +1,9 @@
 package com.example.demo.entity;
 
 import jakarta.persistence.*;
+import com.example.demo.audit.AuditableEntity;
+import org.hibernate.envers.Audited;
+import org.hibernate.envers.NotAudited;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -8,9 +11,10 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "repair_orders")
+@Audited
 @Getter
 @Setter
-public class RepairOrder {
+public class RepairOrder extends AuditableEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -18,6 +22,7 @@ public class RepairOrder {
     @Column(nullable = false, length = 100)
     private String customerName;
 
+    @NotAudited
     @Column(nullable = false, length = 30)
     private String phone;
 
@@ -37,12 +42,9 @@ public class RepairOrder {
     @Column(nullable = false, length = 30)
     private RepairStatus status;
 
-    @Column(nullable = false, updatable = false)
-    private LocalDateTime createdAt;
-
     @PrePersist
     void onCreate() {
         if (status == null) status = RepairStatus.NEW;
-        if (createdAt == null) createdAt = LocalDateTime.now();
+        if (getCreatedAt() == null) setCreatedAt(LocalDateTime.now());
     }
 }

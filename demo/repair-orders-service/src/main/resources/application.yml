@@ -1,6 +1,11 @@
 spring:
   application:
     name: repair-orders-service
+  batch:
+    job:
+      enabled: false
+    jdbc:
+      initialize-schema: never
   datasource:
     url: ${DB_URL:jdbc:h2:file:./data/carservice}
     driver-class-name: ${DB_DRIVER:org.h2.Driver}
@@ -66,6 +71,10 @@ workshop:
     read-only: false
 
 repair:
+  import:
+    directory: ${REPAIR_IMPORT_DIRECTORY:./data/imports}
+    chunk-size: ${REPAIR_IMPORT_CHUNK_SIZE:50}
+    skip-limit: ${REPAIR_IMPORT_SKIP_LIMIT:20}
   catalog:
     transport: ${REPAIR_CATALOG_TRANSPORT:http}
     http-url: ${REPAIR_CATALOG_HTTP_URL:http://localhost:8083}

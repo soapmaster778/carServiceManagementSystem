@@ -9,3 +9,5 @@ databaseChangeLog:
       file: db/changelog/changes/004-create-quartz-tables.yaml
   - include:
       file: db/changelog/changes/005-create-resilience-tables.yaml
+  - include:
+      file: db/changelog/changes/006-create-audit-and-batch.yaml
