@@ -71,6 +71,9 @@ workshop:
     read-only: false
 
 repair:
+  reports:
+    max-orders: ${REPORT_MAX_ORDERS:500}
+    timezone: ${REPORT_TIMEZONE:Europe/Kyiv}
   import:
     directory: ${REPAIR_IMPORT_DIRECTORY:./data/imports}
     chunk-size: ${REPAIR_IMPORT_CHUNK_SIZE:50}

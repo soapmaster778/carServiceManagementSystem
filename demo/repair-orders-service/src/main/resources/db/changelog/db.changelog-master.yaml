@@ -11,3 +11,5 @@ databaseChangeLog:
       file: db/changelog/changes/005-create-resilience-tables.yaml
   - include:
       file: db/changelog/changes/006-create-audit-and-batch.yaml
+  - include:
+      file: db/changelog/changes/007-create-repair-documents.yaml
